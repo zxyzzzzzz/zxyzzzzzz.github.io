@@ -62,9 +62,9 @@ h1 img { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 8p
   margin: clamp(18px,3vh,34px) 0 clamp(24px,4vh,46px);
   text-shadow: 0 2px 7px #001919,0 0 18px #022525;
 }
-.actions { display: flex; gap: 16px; font-weight: 650; font-size: clamp(16px,1.15vw,21px) }
+.actions { display: flex; gap: 12px; font-weight: 650; font-size: clamp(15px,1.12vw,21px) }
 .actions button {
-  border-radius: 12px; padding: 0 1.65em; min-height: 3.5em; letter-spacing: .045em;
+  border-radius: 12px; padding: 0 1.24em; min-height: 3.5em; letter-spacing: .045em;
   box-shadow: 0 5px 18px #021c1f33; border: 1px solid transparent;
 }
 .primary { background: linear-gradient(110deg,#ffe6ac,#f6bf67); color: #242e24 }
@@ -112,6 +112,19 @@ article+article,.links,.copy p.note { border-top: 1px solid #153d3229; margin-to
 .copy .note { font-size: 14px; color: #556f66 }
 .links { display: flex; flex-wrap: wrap; gap: 22px; font-size: 15px; color: #006a5b; font-weight: 650 }
 .links a:hover { text-decoration: underline }
+#film {
+  background: #0b2829; color: var(--paper); border-radius: 16px;
+  width: min(94vw,1100px, calc((94dvh - 98px) * 16 / 9));
+}
+#film.portrait { width: min(94vw, calc((96dvh - 98px) * 9 / 16)) }
+#film .heading { padding: 8px 12px 8px 18px }
+#film h2 { font-size: 16px; letter-spacing: .02em }
+#film .dismiss { color: inherit; background: #fff2 }
+#film .dismiss:hover { background: #fff4 }
+#film video { width: 100%; aspect-ratio: 16/9; display: block; background: #041a1c }
+#film.portrait video { aspect-ratio: 9/16 }
+#film p { padding: 11px 16px; font-size: 13px; line-height: 20px; text-align: center; color: #f8f5e5d6 }
+#film :focus-visible { outline-color: var(--gold) }
 @media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
   .landscape { object-position: 83% 50% }
   h1 { width: 46vw }
@@ -121,10 +134,11 @@ article+article,.links,.copy p.note { border-top: 1px solid #153d3229; margin-to
   main { gap: 0; padding-top: max(20px,env(safe-area-inset-top)); padding-bottom: max(26px,env(safe-area-inset-bottom),4svh) }
   .landscape { object-position: 50% 32% }
   .scenery::after { background: linear-gradient(#031d288a,transparent 16%,transparent 38%,#02282d82 60%,#032629a8 82%,#02191fc2) }
-  .welcome { margin: max(0px,39svh - 72px) auto 5svh; text-align: center }
+  .welcome { margin: max(0px,33svh - 72px) auto 4svh; text-align: center }
   h1 { width: min(82vw,59svh,580px); margin: 0 auto }
   .welcome p { font-size: clamp(16px,2.8vw,23px); margin: 2vh 0 3vh; letter-spacing: .015em }
-  .actions { justify-content: center }
+  .actions { display: grid; grid-template-columns: auto auto; justify-content: center }
+  .actions .primary { grid-column: 1/-1 }
   .thumb { width: clamp(45px,10.8vw,84px) }
   .switcher { gap: 10px }
   .arrow { width: 27px }
@@ -132,7 +146,8 @@ article+article,.links,.copy p.note { border-top: 1px solid #153d3229; margin-to
 }
 @media (max-width: 760px) {
   :root { --inset: 5vw }
-  .studio { gap: 8px; font-size: 15px; letter-spacing: .02em }
+  .studio { gap: 7px; font-size: 14px; letter-spacing: .02em; white-space: nowrap }
+  nav { white-space: nowrap }
   .monogram { width: 38px }
   nav { font-size: 13px; gap: 14px }
   nav .blog { display: none }
@@ -152,9 +167,10 @@ article+article,.links,.copy p.note { border-top: 1px solid #153d3229; margin-to
 }
 @media (max-width: 365px) {
   nav { gap: 9px; font-size: 12px }
-  nav .play { padding: 0 9px }
-  .monogram { width: 29px }
-  .studio { font-size: 13px }
+  nav .play { padding: 0 8px }
+  nav .play svg { display: none }
+  .monogram { width: 27px }
+  .studio { font-size: 12px; gap: 5px }
   .actions button { font-size: 14px; padding: 0 13px }
 }
 @media (orientation:landscape) and (max-height:590px) {

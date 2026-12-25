@@ -4,19 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>欣欣的钓鱼模拟器｜欣欣的奇妙世界</title>
-  <meta name="description" content="欢迎来雪松湖钓鱼。从看漂抓口到遛鱼上岸，和欣欣一起走过 15 处钓场，寻找 48 种鱼。查看游戏更新日志和沉浸模式前瞻。">
+  <meta name="description" content="欢迎来雪松湖钓鱼。看沉浸模式实录，从看漂抓口到把金鳞龙王抄进网里。这里还有《欣欣的钓鱼模拟器》的版本更新日志和玩法前瞻。">
   <meta name="theme-color" content="#0b292b">
   <link rel="canonical" href="https://zxyzzzzzz.github.io/">
   <link rel="alternate" type="application/rss+xml" title="zxy 的博客" href="/index.xml">
   <link rel="icon" href="/fishing/xx.webp" type="image/webp">
   <meta property="og:title" content="欣欣的钓鱼模拟器">
   <meta property="og:description" content="说好最后一竿，怎么又天亮了？">
-  <meta property="og:image" content="https://zxyzzzzzz.github.io/fishing/lake.webp">
+  <meta property="og:image" content="https://zxyzzzzzz.github.io/fishing/landing.jpg">
   <link rel="stylesheet" href="/fishing/home.css">
   <script defer src="/fishing/home.js"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="watch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor"/></symbol>
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="log" viewBox="0 0 24 24"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm-2 16c0-1 .8-2 2-2h13M8 7h7M8 11h4"/></symbol>
     <symbol id="glass" viewBox="0 0 24 24"><path d="m3 12 4-4 4 5-4 3zM7 8l9-6 5 7-10 4M15 3l5 6M5 14l-3 2m10-3-4 8m5-8 4 8"/></symbol>
@@ -30,8 +31,14 @@
         <source media="(max-aspect-ratio:1/1)" srcset="/fishing/lake-mobile.webp">
         <img class="landscape current" src="/fishing/lake.webp" fetchpriority="high" alt="">
       </picture>
-      <img class="landscape river" src="/fishing/river.webp" fetchpriority="low" alt="">
-      <img class="landscape weir" src="/fishing/weir.webp" fetchpriority="low" alt="">
+      <picture>
+        <source media="(max-aspect-ratio:1/1)" srcset="/fishing/river-mobile.webp">
+        <img class="landscape river" src="/fishing/river.webp" fetchpriority="low" alt="">
+      </picture>
+      <picture>
+        <source media="(max-aspect-ratio:1/1)" srcset="/fishing/weir-mobile.webp">
+        <img class="landscape weir" src="/fishing/weir.webp" fetchpriority="low" alt="">
+      </picture>
     </div>
     <header>
       <div class="studio">
@@ -58,7 +65,8 @@
       <h1><img src="/fishing/title.webp" width="1400" height="467" alt="欣欣的钓鱼模拟器" fetchpriority="high"></h1>
       <p>欢迎啊，钓友！窝子打好了，就等你下竿。</p>
       <div class="actions">
-        <button class="primary" data-panel="updates"><svg aria-hidden="true"><use href="#log"/></svg>版本更新日志</button>
+        <button class="primary" data-panel="film"><svg aria-hidden="true"><use href="#watch"/></svg>沉浸模式实录</button>
+        <button class="secondary" data-panel="updates"><svg aria-hidden="true"><use href="#log"/></svg>版本更新日志</button>
         <button class="secondary" data-panel="preview"><svg aria-hidden="true"><use href="#glass"/></svg>版本前瞻</button>
       </div>
     </section>
@@ -71,12 +79,21 @@
       <div class="switcher" role="group" aria-label="切换钓场背景">
         <button class="arrow prev" aria-label="上一处钓场"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
         <button class="thumb" aria-pressed="true" data-name="雪松湖" data-time="日出" aria-label="雪松湖，日出"><img src="/fishing/lake-mobile.webp" alt="" fetchpriority="low"></button>
-        <button class="thumb" aria-pressed="false" data-name="青岚河" data-time="午后" aria-label="青岚河，午后"><img src="/fishing/river.webp" alt="" fetchpriority="low"></button>
-        <button class="thumb" aria-pressed="false" data-name="云渡古堰" data-time="晴日" aria-label="云渡古堰，晴日"><img src="/fishing/weir.webp" alt="" fetchpriority="low"></button>
+        <button class="thumb" aria-pressed="false" data-name="青岚河" data-time="上午" aria-label="青岚河，上午"><img src="/fishing/river-mobile.webp" alt="" fetchpriority="low"></button>
+        <button class="thumb" aria-pressed="false" data-name="云渡古堰" data-time="晴日" aria-label="云渡古堰，晴日"><img src="/fishing/weir-mobile.webp" alt="" fetchpriority="low"></button>
         <button class="arrow next" aria-label="下一处钓场"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
       </div>
     </footer>
   </main>
+
+  <dialog id="film" aria-labelledby="film-title">
+    <div class="heading">
+      <h2 id="film-title">沉浸模式 · 开发版实录</h2>
+      <button class="dismiss" aria-label="关闭实录" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <video controls playsinline preload="none" aria-label="看漂、扬竿、双手控竿摇轮，抄起金鳞龙王"></video>
+    <p>双手操作尚未同步到 TapTap 版。</p>
+  </dialog>
 
   <dialog id="updates" aria-labelledby="log-title">
     <div class="panel">
